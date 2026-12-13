@@ -2,6 +2,15 @@
 ## Changelog - Rembrandt-Chat
 
 
+### v0.36.96 - 13th December 2026
+
+- Fixed `tests/unit/test_bot.py`: the error-handler test built its
+  context as an `AsyncMock`, so `user_data.get()` returned a coroutine
+  that was never awaited and the user's language was never checked.
+  It now uses a dict and checks the reply for no language, English and
+  Spanish.
+
+
 ### v0.36.95 - 13th December 2026
 
 - Rotated changelog: archived 2 entries to `changelog/2026.md`.

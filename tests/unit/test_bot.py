@@ -13,6 +13,7 @@ from rembrandt_chat.bot import (
     _load_bundled_topics,
     _post_init,
 )
+from rembrandt_chat.i18n import t
 
 
 # --- _post_init: bot commands ---
@@ -37,9 +38,7 @@ async def test_post_init_sets_bot_commands(monkeypatch, tmp_path):
         app.bot_data = {}
         await _post_init(app)
 
-    app.bot.set_my_commands.assert_called_once_with(
-        _BOT_COMMANDS
-    )
+    app.bot.set_my_commands.assert_called_once_with(_BOT_COMMANDS)
 
 
 # --- _load_base_vocab ---
@@ -98,7 +97,8 @@ async def test_load_base_vocab_skips_when_no_path(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_load_bundled_topics_loads_when_empty(
-    monkeypatch, tmp_path,
+    monkeypatch,
+    tmp_path,
 ):
     vocab_csv = tmp_path / "vocab.csv"
     vocab_csv.write_text("front,back\n")
@@ -129,7 +129,8 @@ async def test_load_bundled_topics_loads_when_empty(
 
 @pytest.mark.asyncio
 async def test_load_bundled_topics_skips_when_concepts_exist(
-    monkeypatch, tmp_path,
+    monkeypatch,
+    tmp_path,
 ):
     vocab_csv = tmp_path / "vocab.csv"
     vocab_csv.write_text("front,back\n")
@@ -151,7 +152,8 @@ async def test_load_bundled_topics_skips_when_concepts_exist(
 
 @pytest.mark.asyncio
 async def test_load_bundled_topics_skips_when_files_missing(
-    monkeypatch, tmp_path,
+    monkeypatch,
+    tmp_path,
 ):
     monkeypatch.setenv("BUNDLED_VOCAB_DIR", str(tmp_path))
     db = AsyncMock()
@@ -165,17 +167,27 @@ async def test_load_bundled_topics_skips_when_files_missing(
 
 
 @pytest.mark.asyncio
-async def test_error_handler_sends_message():
+@pytest.mark.parametrize(
+    ("user_data", "lang"),
+    [({}, None), ({"language": "en"}, "en"), ({"language": "es"}, "es")],
+)
+async def test_error_handler_sends_message_in_user_language(
+    user_data,
+    lang,
+):
     update = MagicMock(spec=Update)
     update.effective_chat = AsyncMock()
-    ctx = AsyncMock()
+    # A real context's `user_data` is a plain dict; an AsyncMock here
+    # made `.get()` return a coroutine that was never awaited.
+    ctx = MagicMock()
+    ctx.user_data = user_data
     ctx.error = RuntimeError("test")
 
     await _error_handler(update, ctx)
 
-    update.effective_chat.send_message.assert_called_once()
-    text = update.effective_chat.send_message.call_args[0][0]
-    assert "wrong" in text.lower()
+    update.effective_chat.send_message.assert_called_once_with(
+        t("error_generic", lang=lang)
+    )
 
 
 @pytest.mark.asyncio
