@@ -2,6 +2,11 @@
 ## Changelog - Rembrandt-Chat
 
 
+### v0.36.95 - 13th December 2026
+
+- Rotated changelog: archived 2 entries to `changelog/2026.md`.
+
+
 ### v0.36.94 - 12th December 2026
 
 - Added `.pre-commit-scripts/check_lock_version.py` and a
@@ -256,13 +261,3 @@
     staged files, and a literal `.` overrode that to format the whole
     tree.
   - Pushed from programme's canonical `python-base` skeleton (v4.83.1).
-
-
-### v0.36.65 - 10th July 2026
-
-- Rotated changelog: archived 2 entries to `changelog/2026.md`.
-
-
-### v0.36.64 - 4th July 2026
-
-- Rotated changelog: archived 2 entries to `changelog/2026.md`.
