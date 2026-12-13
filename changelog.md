@@ -2,6 +2,13 @@
 ## Changelog - Rembrandt-Chat
 
 
+### v0.36.97 - 13th December 2026
+
+- Updated `.claude/rules/committing.md` from programme: the
+  sentence about committing `uv.lock` in the lock-file step is
+  rewrapped to the line length. No wording changed.
+
+
 ### v0.36.96 - 13th December 2026
 
 - Fixed `tests/unit/test_bot.py`: the error-handler test built its

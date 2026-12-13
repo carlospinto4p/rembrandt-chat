@@ -448,7 +448,7 @@ dependencies = [
 
 [[package]]
 name = "rembrandt-chat"
-version = "0.36.96"
+version = "0.36.97"
 source = { editable = "." }
 dependencies = [
     { name = "python-dotenv" },
