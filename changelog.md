@@ -2,6 +2,11 @@
 ## Changelog - Rembrandt-Chat
 
 
+### v0.36.99 - 16th December 2026
+
+- Rotated changelog: archived 4 entries to `changelog/2026.md`.
+
+
 ### v0.36.98 - 13th December 2026
 
 - Updated the changelog pre-commit guards:
@@ -240,50 +245,3 @@
 ### v0.36.70 - 25th July 2026
 
 - Rotated changelog: archived 5 entries to `changelog/2026.md`.
-
-
-### v0.36.69 - 24th July 2026
-
-- `CLAUDE.md`: replaced the superseded **Core Rules** periodic-review
-  trigger with the backlog-depth rule — when `/backlog` shows fewer
-  than 5 open items, propose `/scan`, `/improvements`, and `/prune`.
-  The old "Every 6-7 versions" cadence also named `/refactor` and
-  `/optimize`, neither of which is a real skill. Pushed from the
-  programme registry via `sync-config --types section`.
-
-
-### v0.36.68 - 24th July 2026
-
-- Updated `.claude/rules/committing.md`: adds the canonical
-  `Pull First — Before Any Work` section — `git pull` is the first step
-  of every session, run before reading, planning, or editing, not just
-  before pushing. Synced from the programme registry (rule v1.4).
-
-
-### v0.36.67 - 24th July 2026
-
-- Updated `.claude/rules/committing.md` from canonical: `uv.lock` is
-  committed whenever it changed, and a lock-only diff takes no version
-  bump or changelog entry (bumping `pyproject.toml` would push it ahead
-  again and recreate the drift, so it never converges).
-- Committed the pending `uv.lock` self-referential version line, per
-  that same rule — it had been left dirty on disk.
-
-
-### v0.36.66 - 24th July 2026
-
-- Updated `.pre-commit-config.yaml`: the ruff hooks now run
-  `uv run --no-sync ruff` instead of `uvx ruff`.
-  - `uvx` resolves whatever ruff PyPI serves that day, so the commit
-    gate and this project's own lock-pinned ruff were different
-    versions — and any upstream ruff release could change the enforced
-    rule set with no local change. `uv run` uses this project's ruff,
-    so local and commit-time linting always agree.
-  - `--no-sync` is required, not an optimization: a bare `uv run`
-    re-syncs first, which on a version-bump commit rewrites `uv.lock`
-    mid-hook and leaves pre-commit's stash/restore cycle fighting its
-    own linter. Verified in programme v4.83.1.
-  - `ruff format` loses its `.` argument: pre-commit already passes the
-    staged files, and a literal `.` overrode that to format the whole
-    tree.
-  - Pushed from programme's canonical `python-base` skeleton (v4.83.1).
