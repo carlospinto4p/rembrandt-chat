@@ -2,6 +2,12 @@
 ## Changelog - Rembrandt-Chat
 
 
+### v0.36.100 - 22nd December 2026
+
+- Corrected `.claude/rules/testing.md`: the unit tests are in `tests/unit/`,
+  and it no longer refers to a rule that is not in this repository.
+
+
 ### v0.36.99 - 16th December 2026
 
 - Rotated changelog: archived 4 entries to `changelog/2026.md`.
