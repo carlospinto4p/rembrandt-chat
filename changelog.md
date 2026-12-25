@@ -2,6 +2,13 @@
 ## Changelog - Rembrandt-Chat
 
 
+### v0.36.102 - 25th December 2026
+
+- `.claude/rules/versioning.md`: breaking changes are collected for the
+  next major version, which the owner decides when to make. One that
+  touches nothing released yet takes a minor version.
+
+
 ### v0.36.101 - 23rd December 2026
 
 - Rotated changelog: archived 2 entries to `changelog/2026.md`.
